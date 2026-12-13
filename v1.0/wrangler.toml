@@ -1,0 +1,41 @@
+# StreamerConnect · v1.0 正式版 · Cloudflare Workers
+#
+# 首次部署：
+#   1. npx wrangler d1 create streamer-connect
+#   2. 把返回的 database_id 填到下面
+#   3. npx wrangler d1 execute streamer-connect --remote --file=./schema.sql
+#   4. npx wrangler deploy
+#   5. npx wrangler secret put AUTH_PEPPER        # 随机长字符串，至少 32 位
+#   6. 在 Cloudflare 控制台给 Worker 加普通变量 ROOM_ID=1811332471
+#   7. 打开站点，用初始账号登录并立刻修改默认密码/安全问题
+#
+# 首次访问会自动用 ROOM_ID 创建唯一主播账号，不需要初始化口令。
+# 免费版额度足够 1 个主播 + 少量观众的小规模使用。
+
+name = "streamer-connect"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# 保留 Cloudflare 控制台里设置的 ROOM_ID / SITE_HOST 等普通变量。
+# 不开这个选项时，wrangler deploy 可能把控制台变量当成“配置里没有”而清掉。
+keep_vars = true
+
+# 静态资源（CSS / 前端 JS / favicon）走 Workers Assets，不消耗 Worker 请求。
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "streamer-connect"
+database_id = "fe3962d9-7a03-41fd-b778-286522cb34b7"
+
+[vars]
+# 直播间号必填，但不要写死在这里：在 Cloudflare 控制台 Settings → Variables 里加
+# ROOM_ID = "1811332471"
+SITE_NAME = "StreamerConnect"
+SITE_HOST = "你的域名"
+ALLOW_VIEWER_REGISTRATION = "1"
+
+# 机密不要写进本文件：
+#   npx wrangler secret put AUTH_PEPPER

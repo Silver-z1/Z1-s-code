@@ -1,0 +1,16 @@
+{
+  "name": "streamer-connect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "StreamerConnect v1.0 正式版：单主播服务发布、次数查询与核销审核（Cloudflare Workers + D1）",
+  "scripts": {
+    "start": "node src/local/server.js",
+    "test": "node test/e2e.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
