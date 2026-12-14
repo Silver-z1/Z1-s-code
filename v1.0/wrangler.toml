@@ -12,7 +12,7 @@
 # 首次访问会自动用 ROOM_ID 创建唯一主播账号，不需要初始化口令。
 # 免费版额度足够 1 个主播 + 少量观众的小规模使用。
 
-name = "streamer-connect"
+name = "Z1-s-code"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
